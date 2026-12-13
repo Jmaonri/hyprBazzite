@@ -13,14 +13,56 @@ cp -avf "/ctx/system_files"/. /
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # this installs a package from fedora repos
-dnf5 install -y tmux
+dnf5 install -y tmux \
+    hyprland \
+    hyprlock hypridle hyprpaper hyprpolkitagent \
+    xdg-desktop-portal-hyprland \
+    waybar wofi mako kitty \
+    grim slurp wl-clipboard brightnessctl pavucontrol \
+    adw-gtk3-theme \
+    qt6ct qt5ct kvantum \
+    papirus-icon-theme \
+    breeze-cursor-theme \
+    xdg-desktop-portal-gtk \
+    nwg-look \
+    greetd tuigreet
+
+cat > /etc/greetd/config.toml <<'EOF'
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --remember-session --asterisks --cmd Hyprland"
+user = "greetd"
+EOF
+
+mkdir -p /etc/dconf/db/local.d
+cat > /etc/dconf/db/local.d/00-theme <<'EOF'
+[org/gnome/desktop/interface]
+gtk-theme='adw-gtk3-dark'
+icon-theme='Papirus-Dark'
+cursor-theme='breeze_cursors'
+color-scheme='prefer-dark'
+EOF
+dconf update
+
+# Cache directory must be created for --remember* features to work. 
+# The directory must be owned by the user running the greeter.
+# https://github.com/tuigreet/tuigreet
+echo 'd /var/cache/tuigreet 0755 greetd greetd -' > /usr/lib/tmpfiles.d/tuigreet.conf
+
+systemctl disable sddm.service
+systemctl enable greetd.service
 
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
 # dnf5 -y install package
 # Disable COPRs so they don't end up enabled on the final image:
-# dnf5 -y copr disable ublue-os/staging
+dnf5 -y copr disable ublue-os/staging
+
+# Total KDE death
+dnf5 remove plasma-workspace plasma-desktop kwin
 
 #### Example for enabling a System Unit File
 
