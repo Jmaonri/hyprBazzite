@@ -12,9 +12,14 @@ cp -avf "/ctx/system_files"/. /
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
+# Hyprland from the COPR requires Fedora's Xwayland, which conflicts with Bazzite's Terra build
+dnf5 -y swap terra-xorg-x11-server-Xwayland xorg-x11-server-Xwayland
+
+dnf5 -y copr enable sdegler/hyprland
+
 # this installs a package from fedora repos
-dnf5 install -y tmux \
-    hyprland \
+dnf5 install -y xorg-x11-server-Xwayland \
+    hyprland  \
     hyprlock hypridle hyprpaper hyprpolkitagent \
     xdg-desktop-portal-hyprland \
     waybar wofi mako kitty \
@@ -22,10 +27,10 @@ dnf5 install -y tmux \
     adw-gtk3-theme \
     qt6ct qt5ct kvantum \
     papirus-icon-theme \
-    breeze-cursor-theme \
-    xdg-desktop-portal-gtk \
     nwg-look \
     greetd tuigreet
+
+dnf5 -y copr disable sdegler/hyprland
 
 cat > /etc/greetd/config.toml <<'EOF'
 [terminal]
@@ -51,7 +56,7 @@ dconf update
 # https://github.com/tuigreet/tuigreet
 echo 'd /var/cache/tuigreet 0755 greetd greetd -' > /usr/lib/tmpfiles.d/tuigreet.conf
 
-systemctl disable sddm.service
+systemctl disable plasmalogin.service fedora-kinoite-plasmalogin-workaround.service
 systemctl enable greetd.service
 
 # Use a COPR Example:
