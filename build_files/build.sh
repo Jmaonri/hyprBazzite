@@ -28,7 +28,8 @@ dnf5 install -y xorg-x11-server-Xwayland \
     qt6ct qt5ct kvantum \
     papirus-icon-theme \
     nwg-look \
-    greetd tuigreet
+    greetd tuigreet \
+    gnome-keyring
 
 dnf5 -y copr disable sdegler/hyprland
 
