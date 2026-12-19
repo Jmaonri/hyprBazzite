@@ -68,7 +68,7 @@ systemctl enable greetd.service
 # dnf5 -y copr disable ublue-os/staging
 
 # Total KDE death
-dnf5 -y remove plasma-workspace plasma-desktop kwin
+dnf5 -y remove plasma-workspace plasma-desktop kwin firefox
 
 #### Example for enabling a System Unit File
 
