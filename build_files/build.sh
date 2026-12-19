@@ -29,9 +29,29 @@ dnf5 install -y xorg-x11-server-Xwayland \
     papirus-icon-theme \
     nwg-look \
     greetd tuigreet \
-    gnome-keyring
+    gnome-keyring gnome-keyring-pam
 
 dnf5 -y copr disable sdegler/hyprland
+
+### Helium browser (official COPR: https://github.com/imputnet/helium-linux)
+# The RPM installs into /opt, which on atomic images is a symlink to /var/opt.
+# /var is only populated on first deploy and never updated afterwards, so move
+# Helium into /usr (which updates with the image) and link it back at boot.
+mkdir -p /var/opt
+dnf5 -y copr enable imput/helium
+dnf5 -y install helium-bin
+dnf5 -y copr disable imput/helium
+mv /var/opt/helium /usr/lib/helium
+echo 'L+ /var/opt/helium - - - - /usr/lib/helium' > /usr/lib/tmpfiles.d/helium.conf
+
+# Make Helium the system-wide default browser (/etc/xdg overrides Bazzite's
+# Firefox defaults in /usr/share/applications/mimeapps.list)
+cat >> /etc/xdg/mimeapps.list <<'EOF'
+text/html=helium.desktop
+application/xhtml+xml=helium.desktop
+x-scheme-handler/http=helium.desktop
+x-scheme-handler/https=helium.desktop
+EOF
 
 cat > /etc/greetd/config.toml <<'EOF'
 [terminal]
