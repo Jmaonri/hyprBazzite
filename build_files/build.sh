@@ -90,6 +90,26 @@ systemctl enable greetd.service
 # Total KDE death
 dnf5 -y remove plasma-workspace plasma-desktop kwin firefox
 
+# Bazzite's Firefox is a system Flatpak in /var, which the image build can't touch,
+# so remove it at boot. Runs once per machine (stamp file), so a later manual
+# reinstall of Firefox is left alone.
+cat > /usr/lib/systemd/system/remove-firefox-flatpak.service <<'EOF'
+[Unit]
+Description=Remove the preinstalled Firefox Flatpak (once)
+After=local-fs.target bazzite-flatpak-manager.service
+ConditionPathExists=!/var/lib/hyprbazzite/firefox-flatpak-removed
+
+[Service]
+Type=oneshot
+StateDirectory=hyprbazzite
+ExecStart=/usr/bin/bash -c 'if flatpak info --system org.mozilla.firefox >/dev/null 2>&1; then flatpak uninstall --system --noninteractive --assumeyes org.mozilla.firefox; fi'
+ExecStartPost=/usr/bin/touch /var/lib/hyprbazzite/firefox-flatpak-removed
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl enable remove-firefox-flatpak.service
+
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
