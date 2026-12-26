@@ -110,6 +110,9 @@ WantedBy=multi-user.target
 EOF
 systemctl enable remove-firefox-flatpak.service
 
+# Bazzite's Discourse forum shortcut (loose files, not owned by any RPM)
+rm -f /usr/share/applications/discourse.desktop /usr/share/ublue-os/bazzite/discourse.svg
+
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
