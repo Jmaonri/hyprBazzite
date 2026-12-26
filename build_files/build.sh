@@ -19,7 +19,7 @@ dnf5 -y copr enable sdegler/hyprland
 
 # this installs a package from fedora repos
 dnf5 install -y xorg-x11-server-Xwayland \
-    hyprland  \
+    hyprland hyprland-guiutils \
     hyprlock hypridle hyprpaper hyprpolkitagent \
     xdg-desktop-portal-hyprland \
     waybar wofi mako kitty \
