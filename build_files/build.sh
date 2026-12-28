@@ -30,7 +30,8 @@ dnf5 install -y xorg-x11-server-Xwayland \
     nwg-look \
     greetd tuigreet \
     gnome-keyring gnome-keyring-pam \
-    nodejs nodejs-npm
+    nodejs nodejs-npm \
+    nodejs22-full-i18n 
 
 dnf5 -y copr disable sdegler/hyprland
 
