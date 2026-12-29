@@ -46,6 +46,8 @@ dnf5 -y copr disable imput/helium
 mv /var/opt/helium /usr/lib/helium
 echo 'L+ /var/opt/helium - - - - /usr/lib/helium' > /usr/lib/tmpfiles.d/helium.conf
 
+dnf5 -y install --enable-repo=terra discord
+
 # Make Helium the system-wide default browser (/etc/xdg overrides Bazzite's
 # Firefox defaults in /usr/share/applications/mimeapps.list)
 cat >> /etc/xdg/mimeapps.list <<'EOF'
