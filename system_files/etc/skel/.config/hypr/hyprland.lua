@@ -384,3 +384,10 @@ hl.window_rule({
     match = { class = "kitty" },
     opacity = "0.8 override 0.8 override 0.8 override",
 })
+
+hl.layer_rule({
+    name  = "blur-notifications",
+    match = { namespace = "^notifications$" },
+    blur  = true,
+    ignore_alpha = 0.3,
+})
