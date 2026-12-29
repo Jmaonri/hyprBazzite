@@ -30,6 +30,7 @@ dnf5 install -y xorg-x11-server-Xwayland \
     nwg-look \
     greetd tuigreet \
     gnome-keyring gnome-keyring-pam \
+    zsh zsh-autosuggestions zsh-syntax-highlighting \
     nodejs nodejs-npm \
     nodejs22-full-i18n 
 
@@ -65,6 +66,10 @@ vt = 1
 command = "tuigreet --time --remember --remember-session --asterisks --cmd start-hyprland"
 user = "greetd"
 EOF
+
+# Default login shell for newly created users (existing users: usermod -s /usr/bin/zsh <user>)
+sed -i 's|^SHELL=.*|SHELL=/usr/bin/zsh|' /etc/default/useradd
+grep -qx 'SHELL=/usr/bin/zsh' /etc/default/useradd
 
 mkdir -p /etc/dconf/db/local.d
 cat > /etc/dconf/db/local.d/00-theme <<'EOF'
